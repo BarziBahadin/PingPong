@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Ping Pong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏓</text></svg>" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="scoreboard" class="hidden">
+    <div id="playerScore" class="score-block">
+      <div class="score-label">You</div>
+      <div class="score-value">0</div>
+    </div>
+    <div class="divider"></div>
+    <div id="cpuScore" class="score-block">
+      <div class="score-label">CPU</div>
+      <div class="score-value">0</div>
+    </div>
+  </div>
+
+  <div id="hud"></div>
+  <div id="message"></div>
+
+  <!-- Start Screen -->
+  <div id="startScreen" class="overlay">
+    <div class="overlay-card">
+      <h1 class="game-title">PING<span>PONG</span></h1>
+      <p class="game-subtitle">3D EDITION</p>
+      <p class="section-label">DIFFICULTY</p>
+      <div class="diff-group">
+        <button class="diff-btn" data-diff="easy">Easy</button>
+        <button class="diff-btn active" data-diff="medium">Medium</button>
+        <button class="diff-btn" data-diff="hard">Hard</button>
+      </div>
+      <button id="startBtn" class="primary-btn">START GAME</button>
+      <p class="hint-text">Mouse — move paddle &nbsp;·&nbsp; Click / Space — serve &nbsp;·&nbsp; Esc — pause</p>
+      <p class="hint-text" style="opacity:.4">First to 11 points (win by 2)</p>
+    </div>
+  </div>
+
+  <!-- Pause Screen -->
+  <div id="pauseScreen" class="overlay hidden">
+    <div class="overlay-card small">
+      <h2 class="pause-title">PAUSED</h2>
+      <button id="resumeBtn" class="primary-btn">RESUME</button>
+      <button id="restartBtn" class="ghost-btn">RESTART</button>
+    </div>
+  </div>
+
+  <!-- Win Screen -->
+  <div id="winScreen" class="overlay hidden">
+    <div class="overlay-card">
+      <div id="winBadge" class="win-badge"></div>
+      <h2 id="winTitle" class="win-title"></h2>
+      <p id="winScore" class="win-score-text"></p>
+      <button id="playAgainBtn" class="primary-btn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <script type="importmap">
+  { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
