@@ -2,6 +2,8 @@
 
 3D table tennis in your browser. Beat Otto in the club, Mira on the rooftop and Vega in the arena, and keep a print of every match you win.
 
+**[Play it now](https://barzibahadin.github.io/PingPong/)**
+
 ![The menu, with a blue table in a sunny club](docs/menu.webp)
 
 | Otto, easy | Mira, medium | Vega, hard |
@@ -48,7 +50,7 @@ Then open [localhost:8765](http://localhost:8765). To check the rules and the ba
 npm test
 ```
 
-To put it online, upload the folder to any static host. There is no build step.
+The live version runs on GitHub Pages, straight from `main`. There is no build step, so any static host works.
 
 ## Inside
 
