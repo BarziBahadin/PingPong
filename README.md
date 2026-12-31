@@ -82,4 +82,16 @@ npx esbuild vendor/three.entry.js --bundle --minify --format=esm --legal-comment
 
 ## Licences
 
-three.js is MIT. Both fonts use the SIL Open Font License. Their licence files sit next to them in `vendor/` and `assets/`. The game itself has no licence yet.
+| Part | Made by | Licence | Full text |
+|---|---|---|---|
+| PingPong, the game | © 2026 Barzy Bahadin | MIT | [LICENSE](LICENSE) |
+| [three.js](https://github.com/mrdoob/three.js) 0.188, draws the 3D | © 2010-2026 three.js authors | MIT | [three.LICENSE](vendor/three.LICENSE) |
+| [Big Shoulders](https://github.com/xotypeco/big_shoulders), the title font | © 2019 The Big Shoulders Project Authors | SIL Open Font License 1.1 | [shoulders.LICENSE](assets/shoulders.LICENSE) |
+| [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk), the text font | © 2021 The Familjen Grotesk Project Authors | SIL Open Font License 1.1 | [familjen.LICENSE](assets/familjen.LICENSE) |
+
+In short:
+
+- **MIT:** use, change, share or sell it, as long as you keep the copyright and licence text with it. There is no warranty.
+- **SIL Open Font License:** use the fonts freely and ship them with your project, as long as you keep their licence. You cannot sell the fonts on their own, and changed versions must keep the same licence.
+
+The places, opponents, icon and pictures were made for this game and are covered by its MIT licence. The sounds are made in code.
