@@ -1,72 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D Ping Pong</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏓</text></svg>" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PingPong: 3D table tennis in your browser</title>
+<meta name="description" content="Play 3D table tennis against the computer. Start in the club, work up to the arena, and keep a print of every match you win.">
+<meta name="theme-color" content="#0a0c10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PingPong">
+<meta property="og:description" content="Start in the club. Work up to the arena. Keep a print of every match you win.">
+<meta property="og:image" content="assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/familjen.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div id="app"></div>
+<body data-screen="menu">
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+  <section class="panel menu" data-on="menu">
+    <h1>PingPong</h1>
+    <p>Beat Otto, Mira and Vega.<br>Keep a print of every match you win.</p>
+    <fieldset class="levels"><legend class="sr">Choose a place</legend>
+      <label><input type="radio" name="level" value="easy" checked><span><b>Club</b><i>Otto, easy<em id="won-easy" hidden>, won</em></i></span></label>
+      <label><input type="radio" name="level" value="medium"><span><b>Rooftop</b><i>Mira, medium<em id="won-medium" hidden>, won</em></i></span></label>
+      <label><input type="radio" name="level" value="hard"><span><b>Arena</b><i>Vega, hard<em id="won-hard" hidden>, won</em></i></span></label>
+    </fieldset>
+    <div class="row"><button class="go" id="play" data-do="start" disabled>Play</button><button data-do="prints" id="count" disabled>Your prints</button></div>
+    <p class="small">First to 11, win by 2. <span class="keys">Mouse, arrow keys or controller.</span><span class="touch">Slide your finger to move.</span> Swing up or down as you hit to add spin.</p>
+    <p id="fail" role="alert" hidden></p>
+    <noscript><p>The game needs JavaScript. Please turn it on and reload.</p></noscript>
+  </section>
 
-  <div id="scoreboard" class="hidden">
-    <div id="playerScore" class="score-block">
-      <div class="score-label">You</div>
-      <div class="score-value">0</div>
-    </div>
-    <div class="divider"></div>
-    <div id="cpuScore" class="score-block">
-      <div class="score-label">CPU</div>
-      <div class="score-value">0</div>
-    </div>
-  </div>
+  <div class="score" data-on="play pause" hidden aria-hidden="true"><div class="s-you"><span>You</span><b id="you">0</b></div><div class="s-cpu"><b id="cpu">0</b><span id="rival"></span></div></div>
+  <p class="bubble" id="bubble" aria-hidden="true" hidden></p>
+  <p class="hint" id="hint" data-on="play" hidden></p>
 
-  <div id="hud"></div>
-  <div id="message"></div>
+  <section class="card" data-on="pause" hidden aria-labelledby="paused"><h2 id="paused">Paused</h2>
+    <button class="go" data-do="resume" data-focus>Carry on</button><button data-do="start">Start again</button><button data-do="menu">Back to menu</button></section>
 
-  <!-- Start Screen -->
-  <div id="startScreen" class="overlay">
-    <div class="overlay-card">
-      <h1 class="game-title">PING<span>PONG</span></h1>
-      <p class="game-subtitle">3D EDITION</p>
-      <p class="section-label">DIFFICULTY</p>
-      <div class="diff-group">
-        <button class="diff-btn" data-diff="easy">Easy</button>
-        <button class="diff-btn active" data-diff="medium">Medium</button>
-        <button class="diff-btn" data-diff="hard">Hard</button>
-      </div>
-      <button id="startBtn" class="primary-btn">START GAME</button>
-      <p class="hint-text">Mouse — move paddle &nbsp;·&nbsp; Click / Space — serve &nbsp;·&nbsp; Esc — pause</p>
-      <p class="hint-text" style="opacity:.4">First to 11 points (win by 2)</p>
-    </div>
-  </div>
+  <section class="panel over" data-on="over" hidden aria-labelledby="result"><h2 id="result" tabindex="-1" data-focus></h2><p id="stats"></p>
+    <button class="go" id="next"></button>
+    <div class="row"><button id="save">Save the print</button><button id="again" data-do="start">Play again</button><button data-do="menu">Back to menu</button></div></section>
 
-  <!-- Pause Screen -->
-  <div id="pauseScreen" class="overlay hidden">
-    <div class="overlay-card small">
-      <h2 class="pause-title">PAUSED</h2>
-      <button id="resumeBtn" class="primary-btn">RESUME</button>
-      <button id="restartBtn" class="ghost-btn">RESTART</button>
-    </div>
-  </div>
+  <section class="prints" data-on="prints" hidden aria-labelledby="prints-title">
+    <header><h2 id="prints-title" tabindex="-1" data-focus>Your prints</h2><button class="go" data-do="menu">Back to menu</button></header>
+    <p id="empty">Nothing here yet. Win a match and its print goes on this wall.</p>
+    <ul id="wall"></ul>
+    <p id="limit" hidden>This wall lives in this browser and holds your last 24 wins. Browsers sometimes clear old data, so save the ones you love.</p>
+  </section>
+</main>
+<div class="tools" data-on="menu play pause over"><button data-do="pause" data-on="play" hidden>Pause</button><button id="mute" aria-pressed="true">Sound on</button></div>
+<div id="say" class="sr" aria-live="polite"></div>
+<script type="module">
+// Loads the game. If a file goes missing on the way (bad wifi), try once more before saying so.
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); // play offline
 
-  <!-- Win Screen -->
-  <div id="winScreen" class="overlay hidden">
-    <div class="overlay-card">
-      <div id="winBadge" class="win-badge"></div>
-      <h2 id="winTitle" class="win-title"></h2>
-      <p id="winScore" class="win-score-text"></p>
-      <button id="playAgainBtn" class="primary-btn">PLAY AGAIN</button>
-    </div>
-  </div>
-
-  <script type="importmap">
-  { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
-  </script>
-  <script type="module" src="game.js"></script>
+const RETRY = 'pingpong-retry';
+const flag = v => { try { return v === undefined ? sessionStorage.getItem(RETRY) : v ? sessionStorage.setItem(RETRY, '1') : sessionStorage.removeItem(RETRY); } catch { return '1'; } };
+// let the menu appear first, then fetch the 3D. The arena's screens are painted with the big font, so it has to be there
+new Promise(r => requestAnimationFrame(() => setTimeout(r))).then(() => document.fonts.load('900 92px Shoulders').catch(() => {})).then(() => import('./src/main.js')).then(() => flag(false), error => {
+  const offline = /import|fetch|load|module script/i.test(error.message) && !/webgl/i.test(error.message);
+  if (offline && !flag()) { flag(true); setTimeout(() => location.reload(), 300); return; }
+  flag(false);
+  console.error(error);
+  document.querySelector('#fail').textContent = offline
+    ? 'Part of the game did not load. Check your connection, then reload the page.'
+    : 'The game needs 3D graphics (WebGL), and this browser has them turned off. Try another browser.';
+  document.querySelector('#fail').hidden = false;
+  document.querySelector('#play').hidden = true;
+});
+</script>
 </body>
 </html>
